@@ -15,7 +15,7 @@ describe('Slave gateway instantiation', function() {
 
     it('Instantiation should fail - productId missing', function() {
         slaveInstance = Gateway({
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             data : {
                 config : {}
             },
@@ -27,7 +27,7 @@ describe('Slave gateway instantiation', function() {
     it('Should return instance', function() {
         slaveInstance = Gateway({
             productId : 'Product',
-            allowedOrigins : ['http://www.nsoft.ba']
+            allowedOrigins : ['http://test-origin.local']
         });
         assert.equal(typeof slaveInstance, 'object');
     });
@@ -35,7 +35,7 @@ describe('Slave gateway instantiation', function() {
     it('Should return instance', function() {
         slaveInstance = Gateway({
             productId : 'Product',
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             data : {
                 config : {}
             },
@@ -59,7 +59,7 @@ describe('Slave gateway message exchange', function() {
     it('Should send message', function() {
         var instance = Gateway({
             productId : 'Product',
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             data : {
                 config : {}
             }
@@ -72,7 +72,7 @@ describe('Slave gateway message exchange', function() {
     it('Should call subscribeCrossContextCallbacks', function() {
         var instance = Gateway({
             productId : 'Product',
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             data : {
                 config : {}
             }
@@ -95,7 +95,7 @@ describe('Slave gateway message exchange', function() {
     it('Should succesfully subscribe cross context callbacks', function() {
         var instance = Gateway({
             productId : 'Product',
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             data : {
                 config : {}
             }
@@ -118,7 +118,7 @@ describe('Slave gateway message exchange', function() {
     it('parseCrossContextCallbacks should attach methods', function() {
         var instance = Gateway({
             productId : 'Product',
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             data : {
                 config : {}
             }
@@ -134,7 +134,7 @@ describe('Slave gateway message exchange', function() {
                     }
                 ]
             },
-            origin: 'http://www.nsoft.ba'
+            origin: 'http://test-origin.local'
         };
 
         instance.handleMessage(eventData);
@@ -157,7 +157,7 @@ describe('Slave gateway message exchange', function() {
                     }
                 ]
             },
-            origin: 'http://www.nsoft.ba'
+            origin: 'http://test-origin.local'
         };
         instance.handleMessage(eventData);
         eventData.data.callbacks[0].methodAsync();
@@ -167,7 +167,7 @@ describe('Slave gateway message exchange', function() {
     it('Should succesfully subscribe cross context callback', function() {
         var instance = Gateway({
             productId : 'Product',
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             data : {
                 config : {}
             }
