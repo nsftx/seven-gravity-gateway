@@ -16,7 +16,7 @@ describe('Master gateway instantiation', function() {
 
     it('Instantiation should fail - frameId missing', function() {
         instance = Gateway({
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             products : {
                 'product': {
                     data : {},
@@ -31,7 +31,7 @@ describe('Master gateway instantiation', function() {
 
     it('Should return instance', function() {
         instance = Gateway({
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             products : {
                 'product': {
                     frameId: 'product'
@@ -105,7 +105,7 @@ describe('Master gateway instantiation', function() {
 
     it('Should return instance', function() {
         instance = Gateway({
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             products : {
                 'product': {
                     frameId: 'product',
@@ -160,7 +160,7 @@ describe('Master gateway message exchange', function() {
 
     it('Should send message', function() {
         var instance = Gateway({
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             products : {
                 'product': {
                     frameId: 'product'
@@ -174,7 +174,7 @@ describe('Master gateway message exchange', function() {
 
     it('Should call subscribeCrossContextCallbacks', function() {
         var instance = Gateway({
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             products : {
                 'product': {
                     frameId: 'product'
@@ -198,7 +198,7 @@ describe('Master gateway message exchange', function() {
 
     it('Should succesfully subscribe cross context callbacks', function() {
         var instance = Gateway({
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             products : {
                 'product': {
                     frameId: 'product'
@@ -222,7 +222,7 @@ describe('Master gateway message exchange', function() {
 
     it('Should call parseCrossContextCallbacks', function() {
         var instance = Gateway({
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             products : {
                 'product': {
                     frameId: 'product'
@@ -242,7 +242,7 @@ describe('Master gateway message exchange', function() {
                     }
                 ]
             },
-            origin: 'http://www.nsoft.ba'
+            origin: 'http://test-origin.local'
         };
 
         instance.handleMessage(eventData);
@@ -251,7 +251,7 @@ describe('Master gateway message exchange', function() {
 
     it('parseCrossContextCallbacks should attach methods', function() {
         var instance = Gateway({
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             products : {
                 'dummy': {
                     frameId: 'dummy'
@@ -270,7 +270,7 @@ describe('Master gateway message exchange', function() {
                     }
                 ]
             },
-            origin: 'http://www.nsoft.ba'
+            origin: 'http://test-origin.local'
         };
 
         instance.handleMessage(eventData);
@@ -293,7 +293,7 @@ describe('Master gateway message exchange', function() {
                     }
                 ]
             },
-            origin: 'http://www.nsoft.ba'
+            origin: 'http://test-origin.local'
         };
         instance.handleMessage(eventData);
         eventData.data.callbacks[0].methodAsync();
@@ -302,7 +302,7 @@ describe('Master gateway message exchange', function() {
 
     it('Should succesfully subscribe cross context callback', function() {
         var instance = Gateway({
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             products : {
                 'product': {
                     frameId: 'product'
@@ -324,7 +324,7 @@ describe('Master gateway message exchange', function() {
 
     it('Should succesfully subscribe once', function() {
         var instance = Gateway({
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             products : {
                 'dummy': {
                     frameId: 'dummy'
@@ -341,7 +341,7 @@ describe('Master gateway message exchange', function() {
 
     it('Executing once subscription: Should be succesfull', function() {
         var instance = Gateway({
-            allowedOrigins : ['http://www.nsoft.ba'],
+            allowedOrigins : ['http://test-origin.local'],
             products : {
                 'dummy': {
                     frameId: 'dummy'
@@ -354,7 +354,7 @@ describe('Master gateway message exchange', function() {
                 msgSender: 'Slave',
                 slaveId: 'dummy'
             },
-            origin: 'http://www.nsoft.ba'
+            origin: 'http://test-origin.local'
         };
         instance.once('betslip.toggle_bet', function() {
             // eslint-disable-next-line
